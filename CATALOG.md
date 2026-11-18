@@ -1,6 +1,6 @@
 # Catalog
 
-What is in the library, and what changed in it. The table is the library as of 2026-11-17. The release
+What is in the library, and what changed in it. The table is the library as of 2026-11-18. The release
 notes under it are newest first. Changes to the site and install paths are in the
 [changelog](https://patternshop.wwtdigital.io/changelog).
 
@@ -17,7 +17,8 @@ current version has no entry.
 | `wwtdigital-publish-page` (Presentation add-on) | 0.1.1 | `publish-page` 0.1.0 | artifact-publisher | Scott Cullum |
 | `research` | 0.5.1 | `pursuit-intel-brief` 1.2.0 | no | Scott Cullum |
 | `wwtdigital-brand-scan` (Research add-on) | 0.1.1 | `brand-scan` 0.1.1 | brandscanner | Scott Cullum |
-| `ops` | 0.7.9 | `wwtdigital-onboarding` 1.1.1, `wwtdigital-mytime-nudge` 0.3.0 (draft), `wwtdigital-mytime-time-off-digest` 0.1.0 (draft), `wwtdigital-time-codes` 0.1.8 (draft) | no | Staci Powell, Scott Cullum |
+| `ops` | 0.8.0 | `wwtdigital-onboarding` 1.1.1, `wwtdigital-time-codes` 0.1.8 (draft) | no | Staci Powell, Scott Cullum |
+| `wwtdigital-mytime` (Ops add-on) | 0.2.0 | `wwtdigital-mytime-my-time-off` 0.2.0 (beta), `wwtdigital-mytime-manager` 0.2.0 (draft) | no | Scott Cullum |
 | `admin` | 0.4.4 | `wwtdigital-skill-author` 0.2.2, `marketplace-smoke-test` 0.2.1 | no | Scott Cullum |
 | `tech` | 0.4.1 | `figma-design-to-code` 0.1.0, `wave-planning` 1.0.0, `wave-review` 1.0.0, `wwtdigital-gated-artifact-site` 0.1.0 (draft) | no | Zak Lampert, Andrew Brydon, Scott Cullum |
 
@@ -26,11 +27,27 @@ installs without connecting anything. Anything that does goes in an add-on you o
 bundle is `wwtdigital-time-codes`' `build_page.py`, a standard-library Python helper Claude runs to build your page.
 
 Skills that read from your own tools say which ones: `pursuit-intel-brief` needs Slack, Notion and
-Microsoft 365 connected in Claude, `wwtdigital-onboarding` needs Notion, `wwtdigital-mytime-nudge` and
-`wwtdigital-mytime-time-off-digest` need Slack and Microsoft 365, and `wwtdigital-time-codes` needs Slack
-(Notion adds the standing codes).
+Microsoft 365 connected in Claude, `wwtdigital-onboarding` needs Notion, `wwtdigital-time-codes` needs Slack
+(Notion adds the standing codes), and the nudge and digest tasks of `wwtdigital-mytime-manager` need Slack and Microsoft 365. `wwtdigital-mytime` has two skills, one per audience: `wwtdigital-mytime-my-time-off` for employees and `wwtdigital-mytime-manager` for managers. Its MyTime UI tasks require desktop computer use and a WWT SSO session; the manager skill's nudge and digest tasks need Slack and Microsoft 365.
 
 ## Release notes
+
+### 2026-11-18
+
+- **wwtdigital-mytime 0.2.0**: new Ops add-on for MyTime with two skills by audience.
+  `wwtdigital-mytime-my-time-off` (beta, every employee): PTO balances, requests and cancellations, request status,
+  schedule and hours. `wwtdigital-mytime-manager` (draft, managers): approve team time off and timecards one at a
+  time, Slack nudges about missed punches, idle time and absences, and a daily PTO digest. MyTime screens are driven
+  with desktop computer use in your own signed-in browser; both skills stop if it is unavailable, and the Chrome
+  extension is not used. Anything irreversible (approve, refuse, submit, cancel) waits for your confirmation of the
+  exact request in chat, and the final status is checked afterward. Desktop workflows still need live validation.
+  `wwtdigital-mytime-nudge` 0.3.0 and `wwtdigital-mytime-time-off-digest` 0.1.0 (both draft, from `ops`) are now
+  tasks inside `wwtdigital-mytime-manager`, so those two skill names are gone. If you had either installed, run
+  `/plugin marketplace update wwtdigital` and install `wwtdigital-mytime`, then re-run the nudge or digest setup:
+  existing scheduled tasks keep their names (`wwtdigital-mytime-nudge`, `wwtdigital-mytime-time-off-digest`) but keep
+  their old prompts until you do.
+- **ops 0.8.0**: the two MyTime skills moved out to `wwtdigital-mytime`. Nothing to do unless you used the MyTime
+  nudge or digest (see above).
 
 ### 2026-11-17
 

@@ -1,7 +1,7 @@
 {
   "name": "wwtdigital",
   "description": "WWTDigital's shared catalog of Claude skills, grouped by category: presentation, research, ops, admin and tech. Install the bundles you need, or browse and download individual skills at the marketplace site.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "owner": {
     "name": "WWTDigital",
     "url": "https://github.com/wwtdigital"
@@ -105,6 +105,22 @@
         "delivery",
         "status",
         "staffing"
+      ],
+      "author": {
+        "name": "WWTDigital"
+      }
+    },
+    {
+      "name": "wwtdigital-mytime",
+      "displayName": "WWTDigital MyTime",
+      "source": "./plugins/wwtdigital-mytime",
+      "description": "Everything for MyTime, WWT's timekeeping system: PTO and time-off requests, manager approvals for time off and timecards, and Slack nudges and digests from the MyTime emails. Opt-in, separate from the Ops bundle because the browser skills need the Claude in Chrome extension.",
+      "category": "ops",
+      "tags": [
+        "ops",
+        "mytime",
+        "timecard",
+        "pto"
       ],
       "author": {
         "name": "WWTDigital"

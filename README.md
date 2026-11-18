@@ -51,6 +51,7 @@ need the rest of their plugin (setup scripts, shared files) are offered only as 
 | `admin` | Everyday admin, and tools for contributing to this marketplace | `/plugin install admin@wwtdigital` |
 | `tech` | Code review, architecture, repo hygiene, prototyping | `/plugin install tech@wwtdigital` |
 | `wwtdigital-deck-design` | The WWT deck design system (a Presentation add-on; brings the Figma MCP and a one-time setup) | `/plugin install wwtdigital-deck-design@wwtdigital` |
+| `wwtdigital-mytime` | MyTime: PTO and approvals, nudges and digests (an Ops add-on; the browser skills need Claude in Chrome) | `/plugin install wwtdigital-mytime@wwtdigital` |
 
 ## Repo layout
 
