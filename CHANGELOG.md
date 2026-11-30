@@ -5,6 +5,14 @@ Changes to the skills and plugins are in the [catalog](https://patternshop.wwtdi
 
 Newest first. Dates are the maintainer's local date.
 
+## 2026-11-30
+
+**Site**
+
+- Updated the homepage, footer and page metadata to WWT Digital Castworks OS, and updated the
+  current documentation to reference the renamed design repository. Install commands, marketplace
+  IDs, domains, colours and marks are unchanged.
+
 ## 2026-11-17
 
 **Site**
