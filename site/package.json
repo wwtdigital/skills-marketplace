@@ -11,8 +11,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.7.9",
     "@phosphor-icons/react": "^2.1.10",
     "@vercel/analytics": "^2.0.1",
+    "@wwtdigital/clerk-gate": "file:vendor/wwtdigital-clerk-gate-0.2.0.tgz",
     "next": "^16.3.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
