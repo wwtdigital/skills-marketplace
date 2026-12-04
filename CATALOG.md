@@ -17,7 +17,7 @@ current version has no entry.
 | `wwtdigital-publish-page` (Presentation add-on) | 0.1.1 | `publish-page` 0.1.0 | artifact-publisher | Scott Cullum |
 | `research` | 0.5.1 | `pursuit-intel-brief` 1.2.0 | no | Scott Cullum |
 | `wwtdigital-brand-scan` (Research add-on) | 0.1.1 | `brand-scan` 0.1.1 | brandscanner | Scott Cullum |
-| `ops` | 0.8.0 | `wwtdigital-onboarding` 1.1.1, `wwtdigital-time-codes` 0.1.8 (draft) | no | Staci Powell, Scott Cullum |
+| `ops` | 0.9.0 | `wwtdigital-onboarding` 1.1.1, `wwtdigital-time-codes` 0.1.8 (draft), `wwtdigital-new-opportunity` 0.1.0 (draft) | no | Staci Powell, Scott Cullum |
 | `wwtdigital-mytime` (Ops add-on) | 0.2.0 | `wwtdigital-mytime-my-time-off` 0.2.0 (beta), `wwtdigital-mytime-manager` 0.2.0 (draft) | no | Scott Cullum |
 | `admin` | 0.4.4 | `wwtdigital-skill-author` 0.2.2, `marketplace-smoke-test` 0.2.1 | no | Scott Cullum |
 | `tech` | 0.4.1 | `figma-design-to-code` 0.1.0, `wave-planning` 1.0.0, `wave-review` 1.0.0, `wwtdigital-gated-artifact-site` 0.1.0 (draft) | no | Zak Lampert, Andrew Brydon, Scott Cullum |
@@ -31,6 +31,15 @@ Microsoft 365 connected in Claude, `wwtdigital-onboarding` needs Notion, `wwtdig
 (Notion adds the standing codes), and the nudge and digest tasks of `wwtdigital-mytime-manager` need Slack and Microsoft 365. `wwtdigital-mytime` has two skills, one per audience: `wwtdigital-mytime-my-time-off` for employees and `wwtdigital-mytime-manager` for managers. Its MyTime UI tasks require desktop computer use and a WWT SSO session; the manager skill's nudge and digest tasks need Slack and Microsoft 365.
 
 ## Release notes
+
+### 2026-12-04
+
+- **ops 0.9.0**: Adds `wwtdigital-new-opportunity` 0.1.0 (draft): the opportunity intake form as a conversation.
+  Give it a deal or a change order in any form and it matches the client and the owner in Notion, checks the deal
+  is not already entered, shows you the row and writes it at 10% once you say yes. It writes to the sandbox
+  database "Opportunities (staging)" until the pipeline moves to Notion, so use it to try the intake, not to
+  record real pipeline yet. Needs the Notion connector and access to the staffing sandbox. Run
+  `/plugin update ops@wwtdigital`.
 
 ### 2026-11-18
 
