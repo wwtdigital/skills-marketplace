@@ -13,7 +13,7 @@ metadata:
 
 This is the opportunity intake form as a conversation. It writes one row to Opportunities, at 10%, with the same answers the form collects. The row is written as the person signed in to Notion, so Notion's history shows who entered it.
 
-**Draft: the row goes in the sandbox.** Until the pipeline moves to Notion, this skill writes to "Opportunities (scaffold)" under the page "Staffing Scaffold (sandbox)", not to the live pipeline. Say so before writing (step 7) and again in the report. When the pipeline moves, the data sources below change and this skill gets a new version.
+**Draft: the row goes in the sandbox.** Until the pipeline moves to Notion, this skill writes to "Opportunities (staging)" under the page "Staffing Staging (sandbox)", not to the live pipeline. Say so before writing (step 7) and again in the report. When the pipeline moves, the data sources below change and this skill gets a new version.
 
 ## Before anything else: check the Notion connector
 
@@ -28,7 +28,7 @@ If the connector is there but fetching a data source below is refused, the perso
 
 | Database | Data source | Used for |
 |---|---|---|
-| Opportunities (scaffold) | `collection://5aee6a06-d789-4281-837e-1fd9b7626c8c` | The row is written here. Also read, to find a parent and to look for the same deal. |
+| Opportunities (staging) | `collection://5aee6a06-d789-4281-837e-1fd9b7626c8c` | The row is written here. Also read, to find a parent and to look for the same deal. |
 | Clients | `collection://57b5f0d7-30a7-4bdc-819b-7d6ad8038978` | Read only, to match the client. The title field is `Client`. |
 | Roster | `collection://40450f00-1839-490f-9f6c-9da3bac17332` | Read only, to match the owner. Select only `Employee Name` and `Notion Profile`. |
 
@@ -72,7 +72,7 @@ Every other field stays empty. BizOps fills `Parent item`, `IR #` and the sales 
 
 5. **Look for the same opportunity.** Query Opportunities for rows on that client (relation fields come back as lists of page links, so filter with `"Client" LIKE '%<client page id>%'`), and for rows with the main words of the name. Show any that could be the same deal and ask whether this is new, a change order on one of them, or already entered. Done when the person has said it is new or a change order, or you have stopped because it exists.
 
-6. **Show the row and get a yes.** Show the row as a short table of field and value, with the client's and owner's names, and say that it goes in the sandbox database "Opportunities (scaffold)". Done when the person says yes to exactly that row. A changed answer means showing it again.
+6. **Show the row and get a yes.** Show the row as a short table of field and value, with the client's and owner's names, and say that it goes in the sandbox database "Opportunities (staging)". Done when the person says yes to exactly that row. A changed answer means showing it again.
 
 7. **Write it.** Create one page in the Opportunities data source with the agreed values, waiting for the result (`allow_async: false`):
    - Selects and text: the value as a string. `Est Revenue` and `Est GP`: plain numbers.

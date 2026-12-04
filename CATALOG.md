@@ -37,7 +37,7 @@ Microsoft 365 connected in Claude, `wwtdigital-onboarding` needs Notion, `wwtdig
 - **ops 0.9.0**: Adds `wwtdigital-new-opportunity` 0.1.0 (draft): the opportunity intake form as a conversation.
   Give it a deal or a change order in any form and it matches the client and the owner in Notion, checks the deal
   is not already entered, shows you the row and writes it at 10% once you say yes. It writes to the sandbox
-  database "Opportunities (scaffold)" until the pipeline moves to Notion, so use it to try the intake, not to
+  database "Opportunities (staging)" until the pipeline moves to Notion, so use it to try the intake, not to
   record real pipeline yet. Needs the Notion connector and access to the staffing sandbox. Run
   `/plugin update ops@wwtdigital`.
 
